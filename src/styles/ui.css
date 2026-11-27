@@ -1,0 +1,367 @@
+/* Shared components: boxes, menus, message box, windows, effects. */
+
+.box {
+  background: var(--box);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--box-frame);
+}
+
+/* Toolbar chips */
+.toolbar {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--ink);
+  box-shadow: var(--chip-frame);
+  font-family: var(--font-hud);
+  font-size: 11px;
+  color: var(--lav);
+}
+
+.chip[aria-pressed="false"] {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Menus */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px 6px 28px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: clamp(15px, 2vw, 19px);
+  color: var(--ink);
+}
+
+.menu-item.is-current {
+  background: var(--box-hover);
+}
+
+.menu-item.is-current::before {
+  content: "▶";
+  position: absolute;
+  left: 9px;
+  font-size: 12px;
+  color: var(--pink-dk);
+  animation: nudge 0.6s steps(2) infinite;
+}
+
+.menu-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+}
+
+.menu-label {
+  flex: 1;
+}
+
+.menu-meta {
+  font-family: var(--font-hud);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.menu-meta.good {
+  background: var(--mint);
+}
+
+.menu-meta.bad {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.menu-floating {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: min(520px, calc(100vw - 40px));
+  padding: 14px;
+  background: var(--box);
+  border-radius: 10px;
+  box-shadow: var(--box-frame);
+  z-index: 20;
+}
+
+/* Message box */
+.msg {
+  position: relative;
+  min-height: 96px;
+  padding: 18px 26px 18px 22px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.msg-floating {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: min(760px, calc(100vw - 40px));
+  background: var(--box);
+  border-radius: 10px;
+  box-shadow: var(--box-frame);
+  z-index: 20;
+}
+
+.msg-text {
+  margin: 0;
+  font-size: clamp(17px, 2.4vw, 21px);
+  line-height: 1.45;
+}
+
+.msg-speaker {
+  position: absolute;
+  top: -15px;
+  left: 18px;
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: var(--pink);
+  box-shadow: var(--chip-frame);
+  font-family: var(--font-hud);
+  font-size: 12px;
+  color: var(--cream);
+}
+
+.msg-next {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  color: var(--pink-dk);
+  visibility: hidden;
+  animation: bounce 0.7s steps(2) infinite;
+}
+
+.msg.is-done .msg-next {
+  visibility: visible;
+}
+
+/* Windows */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(11 7 22 / 0.6);
+  backdrop-filter: blur(2px);
+  animation: fade 0.18s steps(3);
+}
+
+.backdrop[data-closing] {
+  animation: fade 0.18s steps(3) reverse forwards;
+}
+
+.window {
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  background: var(--box);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--box-frame);
+  animation: pop 0.22s steps(4);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--pink);
+  color: var(--cream);
+}
+
+.window-bar h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 20px;
+  text-shadow: 0 2px 0 var(--pink-dk);
+}
+
+.window-icon {
+  width: 26px;
+}
+
+.window-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 24px;
+  line-height: 1;
+  background: var(--pink-dk);
+  box-shadow: var(--chip-frame);
+}
+
+.window-body {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.window-body p {
+  margin: 0;
+}
+
+.window > .muted {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: var(--pink);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: var(--chip-frame);
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.muted {
+  color: var(--lav-dk);
+  font-size: 15px;
+}
+
+.counters {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.counter {
+  display: grid;
+  padding: 12px 4px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--box-line);
+  font-family: var(--font-hud);
+  font-size: 11px;
+  color: var(--lav-dk);
+}
+
+.counter-value {
+  font-family: var(--font);
+  font-size: clamp(22px, 6vw, 34px);
+  color: var(--pink-dk);
+}
+
+.song-frame {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+}
+
+.note-field {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  resize: none;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--box-line);
+  user-select: text;
+}
+
+.compliment {
+  margin: 8px 0;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 700;
+  color: var(--pink-dk);
+}
+
+/* Effects */
+.px {
+  position: absolute;
+}
+
+.float-text {
+  position: absolute;
+  font-size: 30px;
+  font-weight: 700;
+  text-shadow:
+    0 3px 0 var(--ink),
+    3px 0 0 var(--ink),
+    -3px 0 0 var(--ink),
+    0 -3px 0 var(--ink);
+}
+
+.float-text.good {
+  color: var(--mint);
+}
+
+.float-text.bad {
+  color: var(--red);
+}
+
+@keyframes nudge {
+  50% {
+    translate: 3px 0;
+  }
+}
+
+@keyframes bounce {
+  50% {
+    translate: 0 3px;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

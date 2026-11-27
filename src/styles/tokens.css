@@ -1,0 +1,24 @@
+:root {
+  --night: #140c2b;
+  --ink: #2b2440;
+  --cream: #fff6f4;
+  --box: #fbfaf5;
+  --box-hover: #efeadf;
+  --box-line: #7c88b8;
+  --pink: #ff6b9d;
+  --pink-dk: #d94c7f;
+  --gold: #ffd166;
+  --mint: #4fd1a5;
+  --red: #ef4a63;
+  --lav: #c4b5fd;
+  --lav-dk: #8b7bd8;
+
+  --font: "Pixelify Sans", system-ui, sans-serif;
+  --font-hud: "Silkscreen", monospace;
+
+  /* The classic handheld text box: cream, a blue inner line and a dark outline. */
+  --box-frame:
+    inset 0 0 0 3px var(--box), inset 0 0 0 5px var(--box-line), 0 0 0 3px var(--ink),
+    0 6px 0 3px rgb(0 0 0 / 0.35);
+  --chip-frame: 0 0 0 3px var(--ink), inset 0 3px 0 rgb(255 255 255 / 0.35), inset 0 -3px 0 rgb(0 0 0 / 0.2);
+}
